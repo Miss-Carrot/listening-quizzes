@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>DEMYSTIFIED: Why do we eat turkey on Thanksgiving? — Interactive Quiz</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              accent: '#f59e0b',
+              accentHover: '#d97706',
+              dark: '#0f172a',
+              card: '#1e293b',
+              cardHover: '#334155',
+              border: '#334155',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Mandatory Responsive Video Container CSS */
+    .video-container {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border-radius: 12px;
+    }
+
+    .video-container iframe {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        border: 0;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    
+    /* Custom input accent */
+    input[type="radio"], input[type="checkbox"] {
+      accent-color: #f59e0b;
+      width: 1.15rem;
+      height: 1.15rem;
+      cursor: pointer;
+    }
+    
+    /* Animation for modal */
+    @keyframes modalPop {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: modalPop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    .correct-choice {
+      background-color: rgba(34, 197, 94, 0.15) !important;
+      border-color: #22c55e !important;
+      color: #4ade80 !important;
+    }
+
+    .wrong-choice {
+      background-color: rgba(239, 68, 68, 0.15) !important;
+      border-color: #ef4444 !important;
+      color: #f87171 !important;
+    }
+
+    /* Solid Amber Rounded Badge */
+    .channel-badge {
+      background-color: #d97706;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 8px;
+      display: inline-block;
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-[#0f172a] text-slate-100 font-sans min-h-screen flex flex-col justify-between selection:bg-amber-600 selection:text-white">
+
+  <!-- Main Container -->
+  <div class="max-w-4xl mx-auto px-4 py-8 w-full flex-grow">
+    
+    <!-- Header Section -->
+    <header class="bg-[#1e293b] border border-slate-800 rounded-2xl p-6 md:p-8 mb-6 shadow-2xl relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-600 via-orange-500 to-yellow-400"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+        <!-- Solid Rounded Badge -->
+        <div class="channel-badge">
+          ENCYCLOPAEDIA BRITANNICA
+        </div>
+
+        <a href="https://youtu.be/i0qFGC-U9mI" target="_blank" rel="noopener noreferrer" 
+           class="inline-flex items-center text-xs font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 px-3 py-1.5 rounded-lg transition-colors duration-200">
+          <i class="fa-brands fa-youtube me-2 text-amber-400 text-sm"></i> Watch on YouTube
+        </a>
+      </div>
+
+      <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight leading-snug mb-6">
+        DEMYSTIFIED: Why do we eat turkey on Thanksgiving?
+      </h1>
+
+      <!-- Responsive Embedded Video -->
+      <div class="video-container bg-slate-950 border border-slate-700/80 shadow-xl">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/i0qFGC-U9mI"
+          title="DEMYSTIFIED: Why do we eat turkey on Thanksgiving?"
+          frameborder="0"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </header>
+
+    <!-- Listening Comprehension Quiz Section -->
+    <div id="page-quiz" class="space-y-6">
+      
+      <div class="bg-[#1e293b]/80 border border-slate-800 rounded-xl p-4 flex items-center justify-between text-sm text-slate-300">
+        <div class="flex items-center space-x-2">
+          <i class="fa-solid fa-circle-info text-amber-400"></i>
+          <span>Task: Choose the correct answer.</span>
+        </div>
+        <div class="hidden md:block text-xs font-semibold text-slate-400 bg-slate-900 px-3 py-1 rounded-full border border-slate-700">
+          10 Questions (10 Points)
+        </div>
+      </div>
+
+      <!-- Quiz Form -->
+      <form id="quiz-form" onsubmit="event.preventDefault();" class="space-y-6">
+        <div id="questions-container" class="space-y-6">
+          <!-- Questions dynamically injected via JS -->
+        </div>
+
+        <!-- Submit & Control Bar -->
+        <div class="sticky bottom-4 z-10 pt-4">
+          <div class="bg-[#1e293b]/95 backdrop-blur border border-slate-700/80 p-4 rounded-xl shadow-2xl flex items-center justify-between gap-4">
+            <div class="text-xs text-slate-400 font-medium hidden sm:block">
+              <span id="answered-count" class="text-white font-bold">0</span> of 10 questions answered
+            </div>
+            <div class="flex items-center space-x-3 w-full sm:w-auto justify-end">
+              <button type="button" onclick="resetQuiz()" 
+                class="px-5 py-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition-all flex items-center gap-2">
+                <i class="fa-solid fa-rotate-left text-xs"></i> Reset
+              </button>
+              <button type="button" id="submit-quiz-btn" onclick="checkQuizAnswers()" 
+                class="flex-1 sm:flex-initial px-8 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm shadow-lg shadow-amber-900/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-check text-xs"></i> Check Answers
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- Score Modal Pop-up -->
+  <div id="score-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-[#1e293b] border border-slate-700 w-full max-w-md rounded-2xl p-6 md:p-8 shadow-2xl relative text-center animate-pop">
+      
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+
+      <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-amber-500/25 to-orange-400/10 border border-amber-500/40 shadow-lg shadow-amber-500/20 flex items-center justify-center mb-4">
+        <span id="modal-emoji" class="text-4xl">🏆</span>
+      </div>
+
+      <h2 id="modal-title" class="text-2xl font-bold text-white mb-1">Quiz Completed!</h2>
+      <p id="modal-comment" class="text-lg font-bold text-amber-400 mb-4">
+        <!-- Scale comment injected here -->
+      </p>
+
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 mb-6">
+        <div class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-1">Your Score</div>
+        <div class="text-4xl font-extrabold text-white">
+          <span id="modal-score-num">0</span> <span id="modal-max-num" class="text-slate-500 text-2xl font-medium">/ 10</span>
+        </div>
+      </div>
+
+      <div class="flex gap-3">
+        <button onclick="closeModal()" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold transition-all">
+          Review Answers
+        </button>
+        <button onclick="resetQuiz(); closeModal();" class="flex-1 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold transition-all shadow-md shadow-amber-900/30">
+          Reset Quiz
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-900 bg-[#0f172a] py-6 text-center text-xs text-slate-500">
+    <p>Based on Encyclopaedia Britannica: "DEMYSTIFIED: Why do we eat turkey on Thanksgiving?"</p>
+  </footer>
+
+  <script>
+    // ==========================================
+    // LISTENING COMPREHENSION DATA & SCALE
+    // ==========================================
+    const questionsData = [
+      {
+        id: 1,
+        question: "1. According to the narrator, what is one of the best things about Thanksgiving for many Americans?",
+        options: [
+          { key: "A", text: "Spending time outdoors." },
+          { key: "B", text: "The food." },
+          { key: "C", text: "Watching traditional parades." },
+          { key: "D", text: "Exchanging presents." }
+        ],
+        correct: "B"
+      },
+      {
+        id: 2,
+        question: "2. Why were turkeys considered more expendable than chickens in the past?",
+        options: [
+          { key: "A", text: "They were easier to hunt in the wild." },
+          { key: "B", text: "They were not usually raised for their eggs." },
+          { key: "C", text: "They required less food to raise." },
+          { key: "D", text: "They were smaller and easier to transport." }
+        ],
+        correct: "B"
+      },
+      {
+        id: 3,
+        question: "3. What made turkey meat relatively cheap in the past?",
+        options: [
+          { key: "A", text: "Turkeys were rarely eaten by other animals." },
+          { key: "B", text: "They were imported in large quantities." },
+          { key: "C", text: "They were not particularly valuable for egg production." },
+          { key: "D", text: "Farmers received government subsidies for raising them." }
+        ],
+        correct: "C"
+      },
+      {
+        id: 4,
+        question: "4. Why were wild turkeys a natural choice for early Thanksgiving celebrations?",
+        options: [
+          { key: "A", text: "They were native to North America." },
+          { key: "B", text: "They were considered sacred by the Pilgrims." },
+          { key: "C", text: "They were the easiest birds to cook." },
+          { key: "D", text: "They were traditionally served at European harvest festivals." }
+        ],
+        correct: "A"
+      },
+      {
+        id: 5,
+        question: "5. What do historians know for certain about the menu at the 1621 meal shared by the Pilgrims and the Wampanoag?",
+        options: [
+          { key: "A", text: "It included turkey and vegetables." },
+          { key: "B", text: "It included deer and some kind of fowl." },
+          { key: "C", text: "It consisted mainly of wild birds." },
+          { key: "D", text: "It included ducks, geese and venison." }
+        ],
+        correct: "B"
+      },
+      {
+        id: 6,
+        question: "6. Why is it uncertain whether turkey was served at the so-called First Thanksgiving?",
+        options: [
+          { key: "A", text: "The Pilgrims' records were destroyed in a fire." },
+          { key: "B", text: "The Wampanoag refused to eat turkey." },
+          { key: "C", text: "The available records mention fowl but do not specify the type." },
+          { key: "D", text: "Turkeys had not yet been introduced to North America." }
+        ],
+        correct: "C"
+      },
+      {
+        id: 7,
+        question: "7. Who campaigned for more than 30 years to make Thanksgiving an official national holiday?",
+        options: [
+          { key: "A", text: "Sarah Josepha Hale." },
+          { key: "B", text: "Benjamin Franklin." },
+          { key: "C", text: "Abraham Lincoln." },
+          { key: "D", text: "A group of Pilgrim descendants." }
+        ],
+        correct: "A"
+      },
+      {
+        id: 8,
+        question: "8. What happened in 1863?",
+        options: [
+          { key: "A", text: "The first Thanksgiving meal was recreated." },
+          { key: "B", text: "Abraham Lincoln officially declared Thanksgiving a national holiday." },
+          { key: "C", text: "Turkey became the official national bird of the United States." },
+          { key: "D", text: "Americans began celebrating Thanksgiving for the first time." }
+        ],
+        correct: "B"
+      },
+      {
+        id: 9,
+        question: "9. What did Benjamin Franklin think of the turkey?",
+        options: [
+          { key: "A", text: "It was an ordinary farm animal with little practical value." },
+          { key: "B", text: "It was a respectable bird native to America." },
+          { key: "C", text: "It was more useful than chickens because of its eggs." },
+          { key: "D", text: "It should become the official symbol of Thanksgiving." }
+        ],
+        correct: "B"
+      },
+      {
+        id: 10,
+        question: "10. According to the narrator, what has helped secure turkey's permanent place on the Thanksgiving table?",
+        options: [
+          { key: "A", text: "Its association with the Pilgrims and the Founding Fathers." },
+          { key: "B", text: "Its popularity among American politicians." },
+          { key: "C", text: "Its affordability, size and ability to provide plenty of leftovers." },
+          { key: "D", text: "Its historical importance as the main dish at the first Thanksgiving." }
+        ],
+        correct: "C"
+      }
+    ];
+
+    const quizScale = [
+      "😕 Needs more practice!",        // 0
+      "📚 Time to hit the books!",     // 1
+      "🌱 Every bit of progress counts!", // 2
+      "🐢 Take it one step at a time!", // 3
+      "🔧 Keep working on those skills!", // 4
+      "💡 You're getting the idea!",   // 5
+      "📈 Moving in the right direction!", // 6
+      "👌 Nice effort!",               // 7
+      "🎉 Really good job!",           // 8
+      "🌟 Fantastic work!",            // 9
+      "🏆 You absolutely smashed it!"  // 10
+    ];
+
+    let quizSubmitted = false;
+
+    function renderQuiz() {
+      const container = document.getElementById('questions-container');
+      container.innerHTML = '';
+
+      questionsData.forEach((q) => {
+        const card = document.createElement('div');
+        card.className = "bg-[#1e293b] border border-slate-800 rounded-2xl p-5 md:p-6 shadow-md transition-all duration-300 relative";
+        card.id = `q-card-${q.id}`;
+
+        let optionsHTML = '';
+        q.options.forEach(opt => {
+          const inputName = `question-${q.id}`;
+          const inputId = `q${q.id}-${opt.key}`;
+
+          optionsHTML += `
+            <label id="label-${q.id}-${opt.key}" for="${inputId}" 
+              class="option-label flex items-start p-3.5 rounded-xl border border-slate-800 bg-[#0f172a]/70 hover:bg-slate-800/80 hover:border-slate-700 cursor-pointer transition-all text-slate-300 hover:text-white">
+              <div class="flex items-center h-6 mr-3">
+                <input type="radio" name="${inputName}" value="${opt.key}" id="${inputId}" 
+                  onchange="updateQuizProgress()" 
+                  class="rounded focus:ring-0 focus:ring-offset-0 focus:outline-none">
+              </div>
+              <div class="text-sm md:text-base leading-relaxed flex-1">
+                <span class="font-bold text-slate-400 mr-1">${opt.key})</span> ${opt.text}
+              </div>
+              <div class="feedback-icon hidden ml-2 text-lg"></div>
+            </label>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="flex justify-between items-start gap-4 mb-4">
+            <h3 class="text-base md:text-lg font-semibold text-slate-100 leading-snug">
+              ${q.question}
+            </h3>
+            <div class="shrink-0 flex items-center space-x-2">
+              <span id="status-icon-${q.id}" class="hidden"></span>
+            </div>
+          </div>
+          <div class="space-y-3">
+            ${optionsHTML}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      updateQuizProgress();
+    }
+
+    function updateQuizProgress() {
+      let answeredCount = 0;
+      questionsData.forEach(q => {
+        const checked = document.querySelectorAll(`input[name="question-${q.id}"]:checked`);
+        if (checked.length > 0) answeredCount++;
+      });
+      const countEl = document.getElementById('answered-count');
+      if (countEl) countEl.textContent = answeredCount;
+    }
+
+    function checkQuizAnswers() {
+      if (quizSubmitted) return;
+      quizSubmitted = true;
+
+      let score = 0;
+
+      questionsData.forEach(q => {
+        const card = document.getElementById(`q-card-${q.id}`);
+        const statusIcon = document.getElementById(`status-icon-${q.id}`);
+        const inputs = document.querySelectorAll(`input[name="question-${q.id}"]`);
+        
+        let selectedVal = null;
+        inputs.forEach(input => {
+          if (input.checked) selectedVal = input.value;
+          input.disabled = true;
+        });
+
+        const isCorrect = selectedVal === q.correct;
+        if (isCorrect) score += 1;
+
+        if (isCorrect) {
+          card.classList.remove('border-slate-800');
+          card.classList.add('border-emerald-500/70', 'bg-emerald-950/15');
+          statusIcon.className = "text-emerald-400 text-lg flex items-center";
+          statusIcon.innerHTML = `<i class="fa-solid fa-circle-check"></i>`;
+        } else {
+          card.classList.remove('border-slate-800');
+          card.classList.add('border-red-500/70', 'bg-red-950/15');
+          statusIcon.className = "text-red-400 text-lg flex items-center";
+          statusIcon.innerHTML = `<i class="fa-solid fa-circle-xmark"></i>`;
+        }
+
+        q.options.forEach(opt => {
+          const label = document.getElementById(`label-${q.id}-${opt.key}`);
+          const isSelected = selectedVal === opt.key;
+          const isTargetCorrect = q.correct === opt.key;
+          const iconContainer = label.querySelector('.feedback-icon');
+
+          label.classList.remove('hover:bg-slate-800/80', 'hover:border-slate-700', 'cursor-pointer');
+          label.classList.add('cursor-default');
+
+          if (isTargetCorrect) {
+            label.classList.add('correct-choice');
+            iconContainer.classList.remove('hidden');
+            iconContainer.innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i>`;
+          } else if (isSelected && !isTargetCorrect) {
+            label.classList.add('wrong-choice');
+            iconContainer.classList.remove('hidden');
+            iconContainer.innerHTML = `<i class="fa-solid fa-xmark text-red-400"></i>`;
+          } else {
+            label.classList.add('opacity-45');
+          }
+        });
+      });
+
+      const submitBtn = document.getElementById('submit-quiz-btn');
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+      showModal(score, 10, quizScale);
+    }
+
+    function resetQuiz() {
+      quizSubmitted = false;
+      const submitBtn = document.getElementById('submit-quiz-btn');
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showModal(score, maxScore, scaleArray) {
+      const modal = document.getElementById('score-modal');
+      const commentEl = document.getElementById('modal-comment');
+      const scoreNumEl = document.getElementById('modal-score-num');
+      const maxNumEl = document.getElementById('modal-max-num');
+      const emojiEl = document.getElementById('modal-emoji');
+
+      const clampedScore = Math.min(Math.max(score, 0), maxScore);
+      const fullComment = scaleArray[clampedScore];
+      const spaceIndex = fullComment.indexOf(' ');
+      const emoji = fullComment.slice(0, spaceIndex);
+      const commentText = fullComment.slice(spaceIndex + 1);
+
+      emojiEl.innerText = emoji;
+      commentEl.innerText = commentText;
+      scoreNumEl.innerText = clampedScore;
+      maxNumEl.innerText = `/ ${maxScore}`;
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('score-modal').classList.add('hidden');
+    }
+
+    window.onload = function() {
+      renderQuiz();
+    };
+  </script>
+</body>
+</html>
