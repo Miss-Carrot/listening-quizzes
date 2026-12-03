@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Robots compete in football, boxing and sprinting at World Humanoid Games in China — Interactive Quiz</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              accent: '#06b6d4',
+              accentHover: '#0891b2',
+              dark: '#0f172a',
+              card: '#1e293b',
+              cardHover: '#334155',
+              border: '#334155',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
+  <style>
+    /* Mandatory Responsive Video Container CSS */
+    .video-container {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border-radius: 12px;
+    }
+
+    .video-container iframe {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        border: 0;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    
+    /* Custom input accent */
+    input[type="radio"], input[type="checkbox"] {
+      accent-color: #06b6d4;
+      width: 1.15rem;
+      height: 1.15rem;
+      cursor: pointer;
+    }
+    
+    /* Animation for modal */
+    @keyframes modalPop {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: modalPop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    .correct-choice {
+      background-color: rgba(34, 197, 94, 0.15) !important;
+      border-color: #22c55e !important;
+      color: #4ade80 !important;
+    }
+
+    .wrong-choice {
+      background-color: rgba(239, 68, 68, 0.15) !important;
+      border-color: #ef4444 !important;
+      color: #f87171 !important;
+    }
+
+    /* Solid Cyan Rounded Badge */
+    .channel-badge {
+      background-color: #0891b2;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 8px;
+      display: inline-block;
+      box-shadow: 0 4px 14px rgba(8, 145, 178, 0.4);
+    }
+  </style>
+</head>
+<body class="bg-[#0f172a] text-slate-100 font-sans min-h-screen flex flex-col justify-between selection:bg-cyan-600 selection:text-white">
+
+  <!-- Main Container -->
+  <div class="max-w-4xl mx-auto px-4 py-8 w-full flex-grow">
+    
+    <!-- Header Section -->
+    <header class="bg-[#1e293b] border border-slate-800 rounded-2xl p-6 md:p-8 mb-6 shadow-2xl relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-cyan-500 via-teal-400 to-sky-400"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+        <!-- Solid Rounded Badge -->
+        <div class="channel-badge">
+          BBC NEWS
+        </div>
+
+        <a href="https://youtu.be/eiR-sEmDWu4" target="_blank" rel="noopener noreferrer" 
+           class="inline-flex items-center text-xs font-semibold bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-3 py-1.5 rounded-lg transition-colors duration-200">
+          <i class="fa-brands fa-youtube me-2 text-cyan-400 text-sm"></i> Watch on YouTube
+        </a>
+      </div>
+
+      <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight leading-snug mb-6">
+        Robots compete in football, boxing and sprinting at World Humanoid Games in China
+      </h1>
+
+      <!-- Responsive Embedded Video -->
+      <div class="video-container bg-slate-950 border border-slate-700/80 shadow-xl">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/eiR-sEmDWu4"
+          title="Robots compete in football, boxing and sprinting at World Humanoid Games in China"
+          frameborder="0"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-[#1e293b] p-2 rounded-2xl border border-slate-800 mb-6 shadow-lg">
+      <button type="button" id="tab-btn-listening" onclick="switchTab('listening')"
+        class="tab-btn px-4 py-3 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 bg-cyan-600 text-white shadow-md shadow-cyan-900/40">
+        <i class="fa-solid fa-headphones"></i>
+        <span>Listening Comprehension</span>
+      </button>
+      <button type="button" id="tab-btn-vocab" onclick="switchTab('vocab')"
+        class="tab-btn px-4 py-3 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 text-slate-400 hover:text-white hover:bg-slate-800/70">
+        <i class="fa-solid fa-language"></i>
+        <span>Vocabulary</span>
+      </button>
+      <button type="button" id="tab-btn-practice" onclick="switchTab('practice')"
+        class="tab-btn px-4 py-3 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 text-slate-400 hover:text-white hover:bg-slate-800/70">
+        <i class="fa-solid fa-pen-to-square"></i>
+        <span>Vocabulary Practice</span>
+      </button>
+    </nav>
+
+    <!-- ==========================================
+         PAGE 1: LISTENING COMPREHENSION
+         ========================================== -->
+    <div id="page-listening" class="space-y-6">
+      <div class="bg-[#1e293b]/80 border border-slate-800 rounded-xl p-4 flex items-center justify-between text-sm text-slate-300">
+        <div class="flex items-center space-x-2">
+          <i class="fa-solid fa-circle-info text-cyan-400"></i>
+          <span>Task: Choose the correct answer.</span>
+        </div>
+        <div class="hidden md:block text-xs font-semibold text-slate-400 bg-slate-900 px-3 py-1 rounded-full border border-slate-700">
+          10 Questions (10 Points)
+        </div>
+      </div>
+
+      <form id="listening-form" onsubmit="event.preventDefault();" class="space-y-6">
+        <div id="questions-container" class="space-y-6">
+          <!-- Questions dynamically injected via JS -->
+        </div>
+
+        <div class="sticky bottom-4 z-10 pt-4">
+          <div class="bg-[#1e293b]/95 backdrop-blur border border-slate-700/80 p-4 rounded-xl shadow-2xl flex items-center justify-between gap-4">
+            <div class="text-xs text-slate-400 font-medium hidden sm:block">
+              <span id="answered-count" class="text-white font-bold">0</span> of 10 questions answered
+            </div>
+            <div class="flex items-center space-x-3 w-full sm:w-auto justify-end">
+              <button type="button" onclick="resetListening()" 
+                class="px-5 py-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition-all flex items-center gap-2">
+                <i class="fa-solid fa-rotate-left text-xs"></i> Reset
+              </button>
+              <button type="button" id="submit-listening-btn" onclick="checkListeningAnswers()" 
+                class="flex-1 sm:flex-initial px-8 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-sm shadow-lg shadow-cyan-900/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-check text-xs"></i> Check Answers
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- ==========================================
+         PAGE 2: VOCABULARY RECALL
+         ========================================== -->
+    <div id="page-vocab" class="hidden space-y-6">
+      <div class="bg-[#1e293b]/80 border border-slate-800 rounded-xl p-4 space-y-2 text-sm text-slate-300">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <i class="fa-solid fa-circle-info text-cyan-400"></i>
+            <span>Task: Can you remember the English equivalents of the following? Rewatch the video and check.</span>
+          </div>
+          <div class="hidden md:block text-xs font-semibold text-slate-400 bg-slate-900 px-3 py-1 rounded-full border border-slate-700 shrink-0 ml-2">
+            9 Items (9 Points)
+          </div>
+        </div>
+        <p class="text-xs text-slate-400 pl-6">
+          Note: Case-insensitive. Contractions and full forms (e.g., <em>it's / it is</em>) are both accepted.
+        </p>
+      </div>
+
+      <form id="vocab-form" onsubmit="event.preventDefault();" class="space-y-4">
+        <div id="vocab-container" class="space-y-4">
+          <!-- Vocabulary items injected via JS -->
+        </div>
+
+        <div class="sticky bottom-4 z-10 pt-4">
+          <div class="bg-[#1e293b]/95 backdrop-blur border border-slate-700/80 p-4 rounded-xl shadow-2xl flex items-center justify-between gap-4">
+            <div class="text-xs text-slate-400 font-medium hidden sm:block">
+              <span id="vocab-filled-count" class="text-white font-bold">0</span> of 9 items filled
+            </div>
+            <div class="flex items-center space-x-3 w-full sm:w-auto justify-end">
+              <button type="button" onclick="resetVocab()" 
+                class="px-5 py-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition-all flex items-center gap-2">
+                <i class="fa-solid fa-rotate-left text-xs"></i> Reset
+              </button>
+              <button type="button" id="submit-vocab-btn" onclick="checkVocabAnswers()" 
+                class="flex-1 sm:flex-initial px-8 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-sm shadow-lg shadow-cyan-900/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-check text-xs"></i> Check Answers
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- ==========================================
+         PAGE 3: VOCABULARY PRACTICE (GAP FILL)
+         ========================================== -->
+    <div id="page-practice" class="hidden space-y-6">
+      <div class="bg-[#1e293b] border border-slate-800 rounded-2xl p-5 space-y-4 shadow-md">
+        <div class="flex items-center justify-between text-sm text-slate-300">
+          <div class="flex items-center space-x-2">
+            <i class="fa-solid fa-circle-info text-cyan-400"></i>
+            <span>Task: Complete the sentences below using these words in the right form:</span>
+          </div>
+          <div class="hidden md:block text-xs font-semibold text-slate-400 bg-slate-900 px-3 py-1 rounded-full border border-slate-700 shrink-0 ml-2">
+            9 Sentences (9 Points)
+          </div>
+        </div>
+
+        <!-- Word Bank -->
+        <div class="flex flex-wrap gap-2 pt-1">
+          <span class="px-3 py-1.5 rounded-lg bg-cyan-950/60 border border-cyan-700/50 text-cyan-200 text-xs sm:text-sm font-semibold">push</span>
+          <span class="px-3 py-1.5 rounded-lg bg-cyan-950/60 border border-cyan-700/50 text-cyan-200 text-xs sm:text-sm font-semibold">packed</span>
+          <span class="px-3 py-1.5 rounded-lg bg-cyan-950/60 border border-cyan-700/50 text-cyan-200 text-xs sm:text-sm font-semibold">precision</span>
+          <span class="px-3 py-1.5 rounded-lg bg-cyan-950/60 border border-cyan-700/50 text-cyan-200 text-xs sm:text-sm font-semibold">smash</span>
+          <span class="px-3 py-1.5 rounded-lg bg-cyan-950/60 border border-cyan-700/50 text-cyan-200 text-xs sm:text-sm font-semibold">collision</span>
+          <span class="px-3 py-1.5 rounded-lg bg-cyan-950/60 border border-cyan-700/50 text-cyan-200 text-xs sm:text-sm font-semibold">cutthroat</span>
+          <span class="px-3 py-1.5 rounded-lg bg-cyan-950/60 border border-cyan-700/50 text-cyan-200 text-xs sm:text-sm font-semibold">advancement</span>
+          <span class="px-3 py-1.5 rounded-lg bg-cyan-950/60 border border-cyan-700/50 text-cyan-200 text-xs sm:text-sm font-semibold">cheer</span>
+          <span class="px-3 py-1.5 rounded-lg bg-cyan-950/60 border border-cyan-700/50 text-cyan-200 text-xs sm:text-sm font-semibold">make</span>
+        </div>
+      </div>
+
+      <form id="practice-form" onsubmit="event.preventDefault();" class="space-y-4">
+        <div id="practice-container" class="space-y-4">
+          <!-- Practice sentences injected via JS -->
+        </div>
+
+        <div class="sticky bottom-4 z-10 pt-4">
+          <div class="bg-[#1e293b]/95 backdrop-blur border border-slate-700/80 p-4 rounded-xl shadow-2xl flex items-center justify-between gap-4">
+            <div class="text-xs text-slate-400 font-medium hidden sm:block">
+              <span id="practice-filled-count" class="text-white font-bold">0</span> of 9 sentences filled
+            </div>
+            <div class="flex items-center space-x-3 w-full sm:w-auto justify-end">
+              <button type="button" onclick="resetPractice()" 
+                class="px-5 py-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition-all flex items-center gap-2">
+                <i class="fa-solid fa-rotate-left text-xs"></i> Reset
+              </button>
+              <button type="button" id="submit-practice-btn" onclick="checkPracticeAnswers()" 
+                class="flex-1 sm:flex-initial px-8 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-sm shadow-lg shadow-cyan-900/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-check text-xs"></i> Check Answers
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- Score Modal Pop-up -->
+  <div id="score-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-[#1e293b] border border-slate-700 w-full max-w-md rounded-2xl p-6 md:p-8 shadow-2xl relative text-center animate-pop">
+      
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+
+      <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-cyan-500/25 to-teal-400/10 border border-cyan-500/40 shadow-lg shadow-cyan-500/20 flex items-center justify-center mb-4">
+        <span id="modal-emoji" class="text-4xl">🏆</span>
+      </div>
+
+      <h2 id="modal-title" class="text-2xl font-bold text-white mb-1">Task Completed!</h2>
+      <p id="modal-comment" class="text-lg font-bold text-cyan-400 mb-4">
+        <!-- Scale comment injected here -->
+      </p>
+
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 mb-6">
+        <div class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-1">Your Score</div>
+        <div class="text-4xl font-extrabold text-white">
+          <span id="modal-score-num">0</span> <span id="modal-max-num" class="text-slate-500 text-2xl font-medium">/ 10</span>
+        </div>
+      </div>
+
+      <div class="flex gap-3">
+        <button onclick="closeModal()" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold transition-all">
+          Review Answers
+        </button>
+        <button onclick="resetCurrentTab(); closeModal();" class="flex-1 px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-semibold transition-all shadow-md shadow-cyan-900/30">
+          Reset Section
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-900 bg-[#0f172a] py-6 text-center text-xs text-slate-500">
+    <p>Based on BBC News: "Robots compete in football, boxing and sprinting at World Humanoid Games in China"</p>
+  </footer>
+
+  <script>
+    // ==========================================
+    // TAB NAVIGATION STATE
+    // ==========================================
+    let currentTab = 'listening';
+
+    function switchTab(tabName) {
+      currentTab = tabName;
+      const tabs = ['listening', 'vocab', 'practice'];
+
+      tabs.forEach(t => {
+        const page = document.getElementById(`page-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          page.classList.remove('hidden');
+          btn.className = "tab-btn px-4 py-3 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 bg-cyan-600 text-white shadow-md shadow-cyan-900/40";
+        } else {
+          page.classList.add('hidden');
+          btn.className = "tab-btn px-4 py-3 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 text-slate-400 hover:text-white hover:bg-slate-800/70";
+        }
+      });
+    }
+
+    // ==========================================
+    // 1. LISTENING COMPREHENSION DATA & SCALE
+    // ==========================================
+    const questionsData = [
+      {
+        id: 1,
+        question: "1. What types of competitions are featured at China's humanoid robot games?",
+        options: [
+          { key: "A", text: "Boxing, sprinting, household chores and firefighting." },
+          { key: "B", text: "Swimming, cycling, cooking and construction." },
+          { key: "C", text: "Football, basketball, dancing and mountain climbing." },
+          { key: "D", text: "Martial arts, weightlifting, gardening and cooking." }
+        ],
+        correct: "A"
+      },
+      {
+        id: 2,
+        question: "2. What achievement did the robot called Lightning accomplish before the games officially began?",
+        options: [
+          { key: "A", text: "It completed a marathon faster than any human." },
+          { key: "B", text: "It broke the 100-metre world record." },
+          { key: "C", text: "It won a boxing competition against another robot." },
+          { key: "D", text: "It became the first robot to complete an obstacle course." }
+        ],
+        correct: "B"
+      },
+      {
+        id: 3,
+        question: "3. According to the report, what was one of Lightning's main difficulties?",
+        options: [
+          { key: "A", text: "Maintaining its balance while running." },
+          { key: "B", text: "Accelerating at the starting line." },
+          { key: "C", text: "Braking after crossing the finish line." },
+          { key: "D", text: "Following the correct running route." }
+        ],
+        correct: "C"
+      },
+      {
+        id: 4,
+        question: "4. What was the main purpose of the opening ceremony?",
+        options: [
+          { key: "A", text: "To introduce the companies participating in the games." },
+          { key: "B", text: "To celebrate China's technological ambitions." },
+          { key: "C", text: "To demonstrate how robots could help elderly people." },
+          { key: "D", text: "To announce a new international robotics agreement." }
+        ],
+        correct: "B"
+      },
+      {
+        id: 5,
+        question: "5. What is the main challenge facing China's robotics industry, according to Laura Bicker?",
+        options: [
+          { key: "A", text: "Finding enough engineers to develop new robots." },
+          { key: "B", text: "Competing with European manufacturers." },
+          { key: "C", text: "Making robots affordable for international investors." },
+          { key: "D", text: "Turning impressive machines into products that ordinary consumers actually want to buy." }
+        ],
+        correct: "D"
+      },
+      {
+        id: 6,
+        question: "6. What proportion of the competitors at the games represent Chinese companies?",
+        options: [
+          { key: "A", text: "Around 50%." },
+          { key: "B", text: "Around 75%." },
+          { key: "C", text: "Around 95%." },
+          { key: "D", text: "100%." }
+        ],
+        correct: "C"
+      },
+      {
+        id: 7,
+        question: "7. Why do companies want their robots to perform well at the games?",
+        options: [
+          { key: "A", text: "To attract investment and gain exposure for their latest technology." },
+          { key: "B", text: "To qualify for government subsidies and tax reductions." },
+          { key: "C", text: "To secure contracts with the organisers of the games." },
+          { key: "D", text: "To prove that their robots can already perform household tasks independently." }
+        ],
+        correct: "A"
+      },
+      {
+        id: 8,
+        question: "8. What does Steven McDonald say about the development of robots compared with the previous year?",
+        options: [
+          { key: "A", text: "They have become cheaper but less reliable." },
+          { key: "B", text: "They are faster and more stable." },
+          { key: "C", text: "They can now perform household chores without human assistance." },
+          { key: "D", text: "They have become better at communicating with people." }
+        ],
+        correct: "B"
+      },
+      {
+        id: 9,
+        question: "9. What does Steven identify as an example of China's technological soft power?",
+        options: [
+          { key: "A", text: "Its ability to organise international sporting events." },
+          { key: "B", text: "Its growing influence through robotics and the sale of robots to other countries." },
+          { key: "C", text: "Its decision to restrict imports of foreign technology." },
+          { key: "D", text: "Its cooperation with American companies on military research." }
+        ],
+        correct: "B"
+      },
+      {
+        id: 10,
+        question: "10. What is Steven's assessment of the robots currently available to consumers?",
+        options: [
+          { key: "A", text: "They are already capable of doing most household chores." },
+          { key: "B", text: "They are too expensive for companies to invest in." },
+          { key: "C", text: "They are impressive but still have limited practical uses, mainly dancing and looking cool." },
+          { key: "D", text: "They are primarily designed for military rather than domestic use." }
+        ],
+        correct: "C"
+      }
+    ];
+
+    const listeningScale = [
+      "😕 More practice needed!",       // 0
+      "📚 Time to revise!",            // 1
+      "🌱 A small step forward!",      // 2
+      "🐢 Keep taking your time!",     // 3
+      "🔍 Pay more attention!",        // 4
+      "💪 You're halfway there!",      // 5
+      "🧩 Starting to make sense!",    // 6
+      "👍 Good effort!",               // 7
+      "👏 Well done!",                 // 8
+      "🌟 Excellent work!",            // 9
+      "🏆 Absolutely brilliant!"       // 10
+    ];
+
+    let listeningSubmitted = false;
+
+    function renderListening() {
+      const container = document.getElementById('questions-container');
+      container.innerHTML = '';
+
+      questionsData.forEach((q) => {
+        const card = document.createElement('div');
+        card.className = "bg-[#1e293b] border border-slate-800 rounded-2xl p-5 md:p-6 shadow-md transition-all duration-300 relative";
+        card.id = `q-card-${q.id}`;
+
+        let optionsHTML = '';
+        q.options.forEach(opt => {
+          const inputName = `question-${q.id}`;
+          const inputId = `q${q.id}-${opt.key}`;
+
+          optionsHTML += `
+            <label id="label-${q.id}-${opt.key}" for="${inputId}" 
+              class="option-label flex items-start p-3.5 rounded-xl border border-slate-800 bg-[#0f172a]/70 hover:bg-slate-800/80 hover:border-slate-700 cursor-pointer transition-all text-slate-300 hover:text-white">
+              <div class="flex items-center h-6 mr-3">
+                <input type="radio" name="${inputName}" value="${opt.key}" id="${inputId}" 
+                  onchange="updateListeningProgress()" 
+                  class="rounded focus:ring-0 focus:ring-offset-0 focus:outline-none">
+              </div>
+              <div class="text-sm md:text-base leading-relaxed flex-1">
+                <span class="font-bold text-slate-400 mr-1">${opt.key})</span> ${opt.text}
+              </div>
+              <div class="feedback-icon hidden ml-2 text-lg"></div>
+            </label>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="flex justify-between items-start gap-4 mb-4">
+            <h3 class="text-base md:text-lg font-semibold text-slate-100 leading-snug">
+              ${q.question}
+            </h3>
+            <div class="shrink-0 flex items-center space-x-2">
+              <span id="status-icon-${q.id}" class="hidden"></span>
+            </div>
+          </div>
+          <div class="space-y-3">
+            ${optionsHTML}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      updateListeningProgress();
+    }
+
+    function updateListeningProgress() {
+      let answeredCount = 0;
+      questionsData.forEach(q => {
+        const checked = document.querySelectorAll(`input[name="question-${q.id}"]:checked`);
+        if (checked.length > 0) answeredCount++;
+      });
+      const countEl = document.getElementById('answered-count');
+      if (countEl) countEl.textContent = answeredCount;
+    }
+
+    function checkListeningAnswers() {
+      if (listeningSubmitted) return;
+      listeningSubmitted = true;
+
+      let score = 0;
+
+      questionsData.forEach(q => {
+        const card = document.getElementById(`q-card-${q.id}`);
+        const statusIcon = document.getElementById(`status-icon-${q.id}`);
+        const inputs = document.querySelectorAll(`input[name="question-${q.id}"]`);
+        
+        let selectedVal = null;
+        inputs.forEach(input => {
+          if (input.checked) selectedVal = input.value;
+          input.disabled = true;
+        });
+
+        const isCorrect = selectedVal === q.correct;
+        if (isCorrect) score += 1;
+
+        if (isCorrect) {
+          card.classList.remove('border-slate-800');
+          card.classList.add('border-emerald-500/70', 'bg-emerald-950/15');
+          statusIcon.className = "text-emerald-400 text-lg flex items-center";
+          statusIcon.innerHTML = `<i class="fa-solid fa-circle-check"></i>`;
+        } else {
+          card.classList.remove('border-slate-800');
+          card.classList.add('border-red-500/70', 'bg-red-950/15');
+          statusIcon.className = "text-red-400 text-lg flex items-center";
+          statusIcon.innerHTML = `<i class="fa-solid fa-circle-xmark"></i>`;
+        }
+
+        q.options.forEach(opt => {
+          const label = document.getElementById(`label-${q.id}-${opt.key}`);
+          const isSelected = selectedVal === opt.key;
+          const isTargetCorrect = q.correct === opt.key;
+          const iconContainer = label.querySelector('.feedback-icon');
+
+          label.classList.remove('hover:bg-slate-800/80', 'hover:border-slate-700', 'cursor-pointer');
+          label.classList.add('cursor-default');
+
+          if (isTargetCorrect) {
+            label.classList.add('correct-choice');
+            iconContainer.classList.remove('hidden');
+            iconContainer.innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i>`;
+          } else if (isSelected && !isTargetCorrect) {
+            label.classList.add('wrong-choice');
+            iconContainer.classList.remove('hidden');
+            iconContainer.innerHTML = `<i class="fa-solid fa-xmark text-red-400"></i>`;
+          } else {
+            label.classList.add('opacity-45');
+          }
+        });
+      });
+
+      const submitBtn = document.getElementById('submit-listening-btn');
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+      showModal(score, 10, listeningScale);
+    }
+
+    function resetListening() {
+      listeningSubmitted = false;
+      const submitBtn = document.getElementById('submit-listening-btn');
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      renderListening();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 2. VOCABULARY RECALL DATA & SCALE
+    // ==========================================
+    const vocabData = [
+      {
+        id: 1,
+        russian: "побил мировой рекорд",
+        hint: "",
+        displayAnswer: "smashed the world record",
+        accepted: ["smashed the world record"]
+      },
+      {
+        id: 2,
+        russian: "демонстрация точности",
+        hint: "",
+        displayAnswer: "(the) display of precision",
+        accepted: ["the display of precision", "display of precision"]
+      },
+      {
+        id: 3,
+        russian: "переполненный стадион",
+        hint: "",
+        displayAnswer: "a packed stadium",
+        accepted: ["a packed stadium"]
+      },
+      {
+        id: 4,
+        russian: "технологический прогресс",
+        hint: "",
+        displayAnswer: "technological advancement",
+        accepted: ["technological advancement"]
+      },
+      {
+        id: 5,
+        russian: "добились успехов / сделали шаг вперёд",
+        hint: "",
+        displayAnswer: "made advances",
+        accepted: ["made advances"]
+      },
+      {
+        id: 6,
+        russian: "столкновение",
+        hint: "it's not a crash!",
+        displayAnswer: "a collision",
+        accepted: ["a collision"]
+      },
+      {
+        id: 7,
+        russian: "восторженные крики толпы",
+        hint: "",
+        displayAnswer: "big cheers from the crowd",
+        accepted: ["big cheers from the crowd"]
+      },
+      {
+        id: 8,
+        russian: "это безжалостный бизнес / в этом бизнесе жёсткая конкуренция",
+        hint: "",
+        displayAnswer: "it's cut-throat business",
+        accepted: [
+          "it's cut-throat business",
+          "it's cutthroat business",
+          "it is cut-throat business",
+          "it is cutthroat business",
+          "it's a cut-throat business",
+          "it's a cutthroat business",
+          "it is a cut-throat business",
+          "it is a cutthroat business"
+        ]
+      },
+      {
+        id: 9,
+        russian: "обойти конкурентов / вырваться вперёд",
+        hint: "",
+        displayAnswer: "(to) push ahead of their competitors",
+        accepted: [
+          "to push ahead of their competitors",
+          "push ahead of their competitors"
+        ]
+      }
+    ];
+
+    const vocabScale = [
+      "🫣 Not quite there yet!",      // 0
+      "📝 Back to the basics!",       // 1
+      "🐾 Keep moving forward!",      // 2
+      "🔧 Room for improvement!",     // 3
+      "💡 Things are starting to click!", // 4
+      "🎯 You're on the right track!", // 5
+      "😊 Nicely done!",              // 6
+      "🚀 Great performance!",        // 7
+      "🔥 Fantastic work!",           // 8
+      "💎 Simply outstanding!"        // 9
+    ];
+
+    let vocabSubmitted = false;
+
+    function normalizeVocabString(str) {
+      return str
+        .toLowerCase()
+        .replace(/[’‘`]/g, "'")
+        .replace(/\b(it's|it is)\b/g, "it is")
+        .replace(/cut-throat/g, "cutthroat")
+        .replace(/[.,!?;:—–]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function renderVocab() {
+      const container = document.getElementById('vocab-container');
+      container.innerHTML = '';
+
+      vocabData.forEach(item => {
+        const card = document.createElement('div');
+        card.id = `vocab-card-${item.id}`;
+        card.className = "bg-[#1e293b] border border-slate-800 rounded-2xl p-5 shadow-md transition-all duration-300";
+
+        const hintBadge = item.hint
+          ? `<span class="text-xs font-medium text-cyan-300/90 bg-cyan-950/60 border border-cyan-800/50 px-2.5 py-0.5 rounded-full ml-2">${item.hint}</span>`
+          : '';
+
+        card.innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex-1">
+              <div class="text-sm md:text-base font-semibold text-slate-100">
+                <span class="text-cyan-400 font-bold mr-1.5">${item.id}.</span>
+                ${item.russian}
+                ${hintBadge}
+              </div>
+            </div>
+            <div class="w-full md:w-80 shrink-0">
+              <input type="text" id="vocab-input-${item.id}" oninput="updateVocabProgress()"
+                placeholder="Type English equivalent..."
+                autocomplete="off" spellcheck="false"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f172a] border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-500 transition-colors">
+            </div>
+          </div>
+          <div id="vocab-feedback-${item.id}" class="hidden mt-3 pt-2.5 border-t border-slate-800/80 text-xs sm:text-sm font-medium flex items-center gap-2"></div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      updateVocabProgress();
+    }
+
+    function updateVocabProgress() {
+      let filled = 0;
+      vocabData.forEach(item => {
+        const val = document.getElementById(`vocab-input-${item.id}`).value.trim();
+        if (val.length > 0) filled++;
+      });
+      const countEl = document.getElementById('vocab-filled-count');
+      if (countEl) countEl.textContent = filled;
+    }
+
+    function checkVocabAnswers() {
+      if (vocabSubmitted) return;
+      vocabSubmitted = true;
+
+      let score = 0;
+
+      vocabData.forEach(item => {
+        const card = document.getElementById(`vocab-card-${item.id}`);
+        const input = document.getElementById(`vocab-input-${item.id}`);
+        const feedback = document.getElementById(`vocab-feedback-${item.id}`);
+        
+        const userNorm = normalizeVocabString(input.value);
+        const isCorrect = item.accepted.some(ans => normalizeVocabString(ans) === userNorm);
+
+        input.disabled = true;
+        feedback.classList.remove('hidden');
+
+        if (isCorrect) {
+          score += 1;
+          card.classList.remove('border-slate-800');
+          card.classList.add('border-emerald-500/70', 'bg-emerald-950/15');
+          input.classList.add('correct-choice');
+          feedback.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i> <span class="text-emerald-400">Correct!</span>`;
+        } else {
+          card.classList.remove('border-slate-800');
+          card.classList.add('border-red-500/70', 'bg-red-950/15');
+          input.classList.add('wrong-choice');
+          feedback.innerHTML = `<i class="fa-solid fa-circle-xmark text-red-400"></i> <span class="text-slate-300">Answer: <strong class="text-emerald-400">${item.displayAnswer}</strong></span>`;
+        }
+      });
+
+      const submitBtn = document.getElementById('submit-vocab-btn');
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+      showModal(score, 9, vocabScale);
+    }
+
+    function resetVocab() {
+      vocabSubmitted = false;
+      const submitBtn = document.getElementById('submit-vocab-btn');
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      renderVocab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 3. VOCABULARY PRACTICE DATA & SCALE
+    // ==========================================
+    const practiceData = [
+      {
+        id: 1,
+        before: "1. The two companies in Gotham City are locked in a ",
+        after: " business environment, constantly trying to attract investors and outdo each other.",
+        displayAnswer: "cutthroat",
+        accepted: ["cutthroat", "cut-throat"]
+      },
+      {
+        id: 2,
+        before: "2. Gandalf ",
+        after: " the world record in the 100-metre sprint, leaving the audience absolutely stunned.",
+        displayAnswer: "smashed",
+        accepted: ["smashed"]
+      },
+      {
+        id: 3,
+        before: "3. The stadium in Atlantis was so ",
+        after: " that some fans had to watch the match on screens outside.",
+        displayAnswer: "packed",
+        accepted: ["packed"]
+      },
+      {
+        id: 4,
+        before: "4. Stark Industries' new AI system represents a major technological ",
+        after: ", making tasks that once took hours possible in minutes.",
+        displayAnswer: "advancement",
+        accepted: ["advancement"]
+      },
+      {
+        id: 5,
+        before: "5. The audience erupted into big ",
+        after: " when Shrek scored the winning goal.",
+        displayAnswer: "cheers",
+        accepted: ["cheers"]
+      },
+      {
+        id: 6,
+        before: "6. Napoleon Bonaparte is investing heavily in research and development to ",
+        after: " ahead of its competitors.",
+        displayAnswer: "push",
+        accepted: ["push"]
+      },
+      {
+        id: 7,
+        before: "7. The competition at Area 51 featured a display of ",
+        after: " and technical skill, with aliens completing incredibly difficult tasks.",
+        displayAnswer: "precision",
+        accepted: ["precision"]
+      },
+      {
+        id: 8,
+        before: "8. The race was interrupted by a ",
+        after: " between two runners, but fortunately neither was seriously injured.",
+        displayAnswer: "collision",
+        accepted: ["collision"]
+      },
+      {
+        id: 9,
+        before: "9. The team has ",
+        after: " significant advances in developing robots that can perform complex household tasks.",
+        displayAnswer: "made",
+        accepted: ["made"]
+      }
+    ];
+
+    const practiceScale = [
+      "😕 More practice needed!",       // 0
+      "📚 Time to revise!",            // 1
+      "🌱 A little progress!",         // 2
+      "🔍 Keep working on the details!", // 3
+      "💪 You're getting there!",      // 4
+      "📈 Making progress!",           // 5
+      "👍 Good effort!",               // 6
+      "👏 Very nice work!",            // 7
+      "🌟 Excellent job!",             // 8
+      "🏆 Absolutely nailed it!"       // 9
+    ];
+
+    let practiceSubmitted = false;
+
+    function renderPractice() {
+      const container = document.getElementById('practice-container');
+      container.innerHTML = '';
+
+      practiceData.forEach(item => {
+        const card = document.createElement('div');
+        card.id = `practice-card-${item.id}`;
+        card.className = "bg-[#1e293b] border border-slate-800 rounded-2xl p-5 shadow-md transition-all duration-300";
+
+        card.innerHTML = `
+          <div class="text-sm md:text-base text-slate-100 leading-loose">
+            <span>${item.before}</span>
+            <input type="text" id="practice-input-${item.id}" oninput="updatePracticeProgress()"
+              placeholder="..."
+              autocomplete="off" spellcheck="false"
+              class="inline-block w-36 sm:w-44 px-3 py-1 mx-1 rounded-lg bg-[#0f172a] border border-slate-700 text-cyan-300 font-semibold text-center text-sm focus:outline-none focus:border-cyan-500 transition-colors">
+            <span>${item.after}</span>
+          </div>
+          <div id="practice-feedback-${item.id}" class="hidden mt-3 pt-2.5 border-t border-slate-800/80 text-xs sm:text-sm font-medium flex items-center gap-2"></div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      updatePracticeProgress();
+    }
+
+    function updatePracticeProgress() {
+      let filled = 0;
+      practiceData.forEach(item => {
+        const val = document.getElementById(`practice-input-${item.id}`).value.trim();
+        if (val.length > 0) filled++;
+      });
+      const countEl = document.getElementById('practice-filled-count');
+      if (countEl) countEl.textContent = filled;
+    }
+
+    function checkPracticeAnswers() {
+      if (practiceSubmitted) return;
+      practiceSubmitted = true;
+
+      let score = 0;
+
+      practiceData.forEach(item => {
+        const card = document.getElementById(`practice-card-${item.id}`);
+        const input = document.getElementById(`practice-input-${item.id}`);
+        const feedback = document.getElementById(`practice-feedback-${item.id}`);
+
+        const userVal = input.value.toLowerCase().trim();
+        const isCorrect = item.accepted.includes(userVal);
+
+        input.disabled = true;
+        feedback.classList.remove('hidden');
+
+        if (isCorrect) {
+          score += 1;
+          card.classList.remove('border-slate-800');
+          card.classList.add('border-emerald-500/70', 'bg-emerald-950/15');
+          input.classList.add('correct-choice');
+          feedback.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i> <span class="text-emerald-400">Correct!</span>`;
+        } else {
+          card.classList.remove('border-slate-800');
+          card.classList.add('border-red-500/70', 'bg-red-950/15');
+          input.classList.add('wrong-choice');
+          feedback.innerHTML = `<i class="fa-solid fa-circle-xmark text-red-400"></i> <span class="text-slate-300">Correct word: <strong class="text-emerald-400">${item.displayAnswer}</strong></span>`;
+        }
+      });
+
+      const submitBtn = document.getElementById('submit-practice-btn');
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+      showModal(score, 9, practiceScale);
+    }
+
+    function resetPractice() {
+      practiceSubmitted = false;
+      const submitBtn = document.getElementById('submit-practice-btn');
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      renderPractice();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // MODAL CONTROLS
+    // ==========================================
+    function showModal(score, maxScore, scaleArray) {
+      const modal = document.getElementById('score-modal');
+      const commentEl = document.getElementById('modal-comment');
+      const scoreNumEl = document.getElementById('modal-score-num');
+      const maxNumEl = document.getElementById('modal-max-num');
+      const emojiEl = document.getElementById('modal-emoji');
+
+      const clampedScore = Math.min(Math.max(score, 0), maxScore);
+      const fullComment = scaleArray[clampedScore];
+      const spaceIndex = fullComment.indexOf(' ');
+      const emoji = fullComment.slice(0, spaceIndex);
+      const commentText = fullComment.slice(spaceIndex + 1);
+
+      emojiEl.innerText = emoji;
+      commentEl.innerText = commentText;
+      scoreNumEl.innerText = clampedScore;
+      maxNumEl.innerText = `/ ${maxScore}`;
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('score-modal').classList.add('hidden');
+    }
+
+    function resetCurrentTab() {
+      if (currentTab === 'listening') resetListening();
+      else if (currentTab === 'vocab') resetVocab();
+      else if (currentTab === 'practice') resetPractice();
+    }
+
+    window.onload = function() {
+      renderListening();
+      renderVocab();
+      renderPractice();
+    };
+  </script>
+</body>
+</html>
